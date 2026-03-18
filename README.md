@@ -43,14 +43,18 @@ When prompted, paste your Personal Access Token (not your password).
 
 ### 3. Verify Configuration with Gitlab/Pavlovia
 
-Test that your credentials work:
+Test that your credentials work. If successful, commit hashes will be returned without authentication errors. If this fails, ensure your token from Gitlab/Pavlovia is for your user account (though repo level should also work) and repeat the token process.
+
+At the Git Terminal:
 
 ```bash
-# Should return commit hashes without authentication errors
-gert::git_remote_ls(
-   remote = "origin", 
-   repo = "https://gitlab.pavlovia.org/<USER_NAME>/<REPO_NAME>.git"
-   )
+git ls-remote https://gitlab.pavlovia.org/<user_name>/<repo_name>.git
+```
+
+Or using R code:
+
+```bash
+system("git ls-remote https://gitlab.pavlovia.org/<user_name>/<repo_name>.git")
 ```
 
 ## Initial Setup (After Using Template)
